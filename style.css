@@ -1,411 +1,128 @@
 /* ============================================================
-   Oleg Litasov — CV page, document style
-   A light "paper sheet" on a gray desk, compact like a PDF resume
+   Oleg Litasov — CV page
+   Styled to match the original PDF: a plain Word-like document,
+   serif type, black on white, blue rule under the name.
    ============================================================ */
 
 :root {
-  --desk: #eceae4;
   --paper: #ffffff;
-  --ink: #1d2320;
-  --ink-soft: #4b5550;
-  --ink-dim: #8a938e;
-  --rule: #e3e1da;
-  --rule-strong: #d3d1c9;
-  --accent: #1d2320;
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SF Mono", monospace;
+  --ink: #000000;
+  --ink-soft: #222222;
+  --rule-blue: #4b6ea9;
+  --rule-gray: #bfbfbf;
+  --serif: "Times New Roman", "PT Serif", Times, Georgia, serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
-
 body {
-  background: var(--desk);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #1d2320; color: #fff; }
+::selection { background: #3b5b8c; color: #fff; }
 
-a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a { color: var(--ink); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
-em { font-style: italic; }
+/* ---------- sheet ---------- */
 
-/* ---------- paper sheet ---------- */
-
-.page-shell {
-  max-width: 820px;
-  margin: 24px auto 48px;
-  background: var(--paper);
-  border: 1px solid var(--rule-strong);
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(30, 35, 32, 0.08), 0 12px 32px rgba(30, 35, 32, 0.07);
-  padding: 48px 56px 40px;
+.sheet {
+  max-width: 816px;              /* 21cm at 96dpi, like an A4 Word page */
+  margin: 0 auto;
+  padding: 48px 56px 64px;
 }
 
-/* ---------- topbar (inside the sheet, document header) ---------- */
+@media (max-width: 720px) {
+  .sheet { padding: 24px 20px 40px; }
+}
 
-.topbar {
+/* ---------- header ---------- */
+
+.doc-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid var(--ink);
 }
 
-.wordmark {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
+h1 {
+  font-size: 30px;
+  font-weight: 400;              /* Word "Heading 1" weight */
+  letter-spacing: 0.01em;
 }
 
-.wordmark .mark { display: none; }
-.wordmark .dot { color: inherit; }
+.cv-link { font-size: 14px; color: var(--rule-blue); white-space: nowrap; }
+.cv-link:hover { text-decoration: underline; }
 
-.topbar nav { display: flex; gap: 18px; font-size: 13px; color: var(--ink-soft); }
-.topbar nav a:hover { color: var(--ink); }
-
-.top-contact {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.top-contact span { display: none; }
-
-/* ---------- hero = document title block ---------- */
-
-.hero {
-  display: block;
-  padding: 26px 0 22px;
-  border-bottom: 1px solid var(--rule);
+.name-rule {
+  border: none;
+  border-top: 1px solid var(--rule-blue);
+  margin: 6px 0 0;
 }
 
-.hero-card, .hero-index { display: none; }
+/* ---------- text blocks ---------- */
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--ink-dim);
-  margin-bottom: 10px;
-}
-
-.status-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: #3d9a50;
-}
-
-.eyebrow-line { width: 40px; height: 1px; background: var(--rule-strong); }
-
-.hero h1 {
-  font-size: 34px;
-  line-height: 1.1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-
-.hero-lead {
-  max-width: 620px;
-  font-size: 15px;
+.contact-line,
+.education-line {
+  font-size: 14.5px;
   color: var(--ink-soft);
-  margin-bottom: 16px;
+  margin-top: 14px;
 }
 
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+.summary {
+  font-size: 15.5px;
+  margin-top: 16px;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: 4px;
-  border: 1px solid var(--ink);
-  transition: background 0.15s ease, color 0.15s ease;
-}
+/* ---------- headings ---------- */
 
-.button:hover { text-decoration: none; }
-
-.button-primary {
-  background: var(--ink);
-  color: #fff;
-}
-
-.button-primary:hover { background: #000; }
-
-.text-link { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
-.text-link span { display: none; }
-
-.social-links {
-  display: flex;
-  gap: 18px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-/* ---------- sections: tight, ruled like a document ---------- */
-
-.section {
-  display: block;
-  padding: 22px 0 6px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.section:last-of-type { border-bottom: none; }
-
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--ink);
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.section-label span { color: var(--ink-dim); margin-right: 6px; }
-
-.section-content h2 {
+h2 {
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 10px;
+  margin: 22px 0 8px;
 }
 
-/* about */
+h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 20px 0 2px;
+}
 
-.about-grid { display: block; }
-
-.about-text p {
+.dates {
+  font-size: 15px;
   color: var(--ink-soft);
-  font-size: 14.5px;
-  margin-bottom: 6px;
-  max-width: 680px;
-}
-
-/* experience */
-
-.job {
-  padding: 10px 0;
-  border-top: none;
-}
-
-.job:first-of-type { padding-top: 0; }
-
-.job-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-dim);
-  margin-bottom: 2px;
-}
-
-.current-tag {
-  color: #fff;
-  background: #3d9a50;
-  padding: 1px 8px;
-  border-radius: 3px;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
-
-.job-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-
-.job h3 { font-size: 15.5px; font-weight: 700; display: inline; }
-
-.company {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  display: inline;
-  margin-left: 8px;
-}
-.company::before { content: "· "; color: var(--ink-dim); }
-
-.job-location {
-  font-size: 12.5px;
-  color: var(--ink-dim);
-  white-space: nowrap;
 }
 
 .stack {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-dim);
-  margin: 2px 0 6px;
-}
-
-.job ul {
-  list-style: none;
-  display: grid;
-  gap: 2px;
-  max-width: 700px;
-}
-
-.job li {
-  position: relative;
-  padding-left: 14px;
+  font-size: 14.5px;
   color: var(--ink-soft);
-  font-size: 13.5px;
-}
-
-.job li::before {
-  content: "–";
-  position: absolute;
-  left: 0;
-  color: var(--ink-dim);
-}
-
-.current-job {
-  margin: 0;
-  padding: 12px 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-}
-
-.current-job:first-of-type { padding-top: 0; }
-
-/* skills: compact inline list instead of cards */
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 0 16px;
-}
-
-.skill-group {
-  display: contents;
-}
-
-.skill-group h3 {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  padding: 3px 0;
-}
-
-.skill-number { display: none; }
-
-.skill-group p {
-  font-size: 13.5px;
-  color: var(--ink-soft);
-  padding: 2px 0;
-}
-
-/* education */
-
-.education-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.education-grid > div { padding: 0; background: none; border: none; }
-
-.education-grid h3 {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
   margin-bottom: 4px;
 }
 
-.education-grid p { color: var(--ink-soft); font-size: 13.5px; }
+/* ---------- lists ---------- */
 
-/* contact: small closing block */
-
-.contact-section {
-  display: block;
-  padding: 24px 0 8px;
-  border-bottom: none;
+ul {
+  margin: 4px 0 0 24px;
 }
 
-.contact-content h2 {
-  font-size: 20px;
-  margin-bottom: 12px;
-}
-
-.contact-details {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-  font-size: 13.5px;
+li {
+  font-size: 15px;
   color: var(--ink-soft);
+  margin-bottom: 2px;
+  padding-left: 2px;
 }
 
-/* footer */
+li::marker { color: var(--ink); }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 28px;
-  padding-top: 14px;
-  border-top: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--ink-dim);
-}
-
-footer a { color: var(--ink-soft); }
-
-/* ---------- responsive ---------- */
-
-@media (max-width: 720px) {
-  .page-shell {
-    margin: 0;
-    padding: 28px 20px 24px;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-  .topbar { flex-wrap: wrap; }
-  .topbar nav { display: none; }
-  .job-main { flex-direction: column; align-items: flex-start; gap: 1px; }
-  .education-grid { grid-template-columns: 1fr; }
-  .skills-grid { grid-template-columns: 1fr; gap: 0; }
-  .skill-group { display: block; margin-bottom: 8px; }
-}
+/* ---------- print: exactly the document ---------- */
 
 @media print {
-  body { background: #fff; }
-  .page-shell { margin: 0; border: none; box-shadow: none; max-width: none; padding: 0; }
-  .button, .topbar nav { display: none; }
+  .sheet { max-width: none; padding: 0; }
+  .cv-link { display: none; }
+  body { font-size: 12pt; }
 }
