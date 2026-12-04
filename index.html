@@ -1,97 +1,128 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Oleg Litasov — Backend Developer specializing in PHP and Laravel, integrations, distributed systems and performance optimization.">
-  <title>Oleg Litasov — PHP Backend Developer</title>
+  <meta name="description" content="Резюме Олега Литасова — Backend Developer с опытом коммерческой разработки более 6 лет.">
+  <meta name="color-scheme" content="light dark">
+  <title>Олег Литасов — Backend Developer</title>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
 </head>
 <body>
-  <main class="sheet">
-
-    <header class="doc-header">
-      <h1>Oleg Litasov</h1>
-      <a class="cv-link" href="assets/Oleg-Litasov-CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a>
+  <main class="resume">
+    <header class="resume-header">
+      <div>
+        <h1>Олег Литасов</h1>
+        <ul class="contacts" aria-label="Контактная информация">
+          <li><a href="mailto:litasov00@gmail.com">litasov00@gmail.com</a></li>
+          <li><a href="https://t.me/isTrueFalse" target="_blank" rel="noopener">@isTrueFalse</a></li>
+          <li><a href="https://www.linkedin.com/in/oleglitasov-9b7787202/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>Беларусь</li>
+        </ul>
+      </div>
+      <div class="page-actions" aria-label="Действия">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span data-theme-label>Тёмная тема</span>
+        </button>
+        <a class="pdf-link" href="assets/Oleg-Litasov-CV.pdf" download>Скачать PDF</a>
+      </div>
     </header>
-    <hr class="name-rule">
 
-    <p class="contact-line">
-      <a href="mailto:litasov00@gmail.com">litasov00@gmail.com</a>
-      | tg: <a href="https://t.me/isTrueFalse" target="_blank" rel="noopener">@isTrueFalse</a>
-      | linkedin: <a href="https://www.linkedin.com/in/oleglitasov-9b7787202/" target="_blank" rel="noopener">oleg-litasov-9b7787202</a>
-      | Belarus
-    </p>
-
-    <p class="education-line">Education: Higher, IIT BSUIR</p>
+    <p class="education"><strong>Образование:</strong> Высшее, ИИТ БГУИР</p>
 
     <p class="summary">
-      Backend Developer with 6+ years of commercial experience. I specialize in Laravel and
-      PHP (5.4–8.3), designing and maintaining complex systems, integrating external services
-      and optimizing performance. Worked in teams on high-load projects, covered code with
-      automated tests and ran code reviews. Experience with AWS, Docker, PostgreSQL and
-      microservice architecture.
+      Backend Developer с 6+ годами опыта коммерческой разработки. Специализируюсь на Laravel и PHP
+      (5.4–8.3), проектировании и поддержке сложных систем, интеграции внешних сервисов и оптимизации
+      производительности. Работал в командах над высоконагруженными проектами, покрывал код
+      автотестами и проводил код-ревью. Опыт работы с AWS, Docker, PostgreSQL, микросервисной
+      архитектурой.
     </p>
 
-    <h2>Skills</h2>
-    <ul>
-      <li>Technologies: PHP 5.4–8.4, Laravel 5–11, Node.js (TS), Vue 3.</li>
-      <li>Databases: PostgreSQL, MySQL, NoSQL (Redis, Memcached, MongoDB, Elasticsearch).</li>
-      <li>Message brokers: Redis, RabbitMQ.</li>
-      <li>Testing: PHPUnit, Pest, Behat, Selenium.</li>
-      <li>Tools: Docker, AWS, GitLab CI/CD, Bitbucket, Swagger, Sentry.</li>
-    </ul>
+    <section class="resume-section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Навыки</h2>
+      <ul class="skills-list">
+        <li><strong>Технологии:</strong> PHP 5.4–8.4, Laravel 5–11, Node JS(TS), Vue 3.</li>
+        <li><strong>Базы данных:</strong> PostgreSQL, MySQL, NoSQL (Redis, Memcache, MongoDB, Elasticsearch).</li>
+        <li><strong>Брокеры очередей:</strong> Redis, RabbitMQ.</li>
+        <li><strong>Тестирование:</strong> PHPUnit, Pest, Behat, Selenium.</li>
+        <li><strong>Инструменты:</strong> Docker, AWS, GitLab CI/CD, Bitbucket, Swagger, Sentry.</li>
+      </ul>
+    </section>
 
-    <h3>Laravel Developer — DYNEVO SOFT</h3>
-    <p class="dates">07.2022 — present</p>
-    <p class="stack">Stack: Laravel 8–11, PHP 7.4–8.4, Node, TypeScript, PostgreSQL, Twilio, AWS, Docker, Vue, Claude Code</p>
-    <ul>
-      <li>End-to-end ownership of tasks — from clarifying requirements and designing the solution to shipping to production.</li>
-      <li>Extracting microservices from a monolith, defining service boundaries and designing their interaction via HTTP APIs and message queues.</li>
-      <li>Integration of 30+ external services and APIs.</li>
-      <li>Application and database performance optimization, including refactoring critical code paths and optimizing SQL queries; speeding up selected operations by up to 10×.</li>
-      <li>Introducing AI tools into the development process, setting up agent context and rules for the codebase, building agent memory to preserve technical knowledge and improve efficiency.</li>
-      <li>Code reviews, improving code quality and system stability.</li>
-    </ul>
+    <section class="experience" aria-label="Опыт работы">
+      <article class="job">
+        <header class="job-header">
+          <h2>Laravel Developer <span>— DYNEVO SOFT</span></h2>
+          <p class="dates">07.2022 — настоящее время</p>
+        </header>
+        <p class="stack"><strong>Стек:</strong> Laravel 8–11, PHP 7.4–8.4, Node, TypeScript, PostgreSQL, Twilio, AWS, Docker, Vue, Claude Code</p>
+        <ul>
+          <li>Самостоятельная проработка и реализация задач полного цикла — от уточнения требований и проектирования решения до выпуска в production.</li>
+          <li>Самостоятельное выделение микросервисов из монолита, определение границ ответственности сервисов и проектирование взаимодействия между ними через HTTP API и очереди сообщений.</li>
+          <li>Интеграция 30+ внешних сервисов и API.</li>
+          <li>Оптимизация производительности приложения на уровне кода и базы данных, включая рефакторинг критичных участков и оптимизацию SQL-запросов, ускорение отдельных операций до 10 раз.</li>
+          <li>Внедрение AI-инструментов в процесс разработки, настройка контекста и правил работы AI-агентов с кодовой базой, формирование агентской памяти для сохранения технических знаний и повышения эффективности разработки.</li>
+          <li>Проведение code review, улучшение качества кода и повышение стабильности системы.</li>
+        </ul>
+      </article>
 
-    <h3>Laravel Developer — HKS Group</h3>
-    <p class="dates">07.2021 — 06.2022</p>
-    <p class="stack">Stack: Laravel 9, PHP 8.1, PostgreSQL, Behat, Selenium, Docker</p>
-    <ul>
-      <li>Developed a financial service involving Bitcoin.</li>
-      <li>Covered code with automated tests (Behat, Selenium).</li>
-      <li>Active participation in team code reviews.</li>
-    </ul>
+      <article class="job">
+        <header class="job-header">
+          <h2>Laravel Developer <span>— HKS Group</span></h2>
+          <p class="dates">07.2021 — 06.2022</p>
+        </header>
+        <p class="stack"><strong>Стек:</strong> Laravel 9, PHP 8.1, PostgreSQL, Behat, Selenium, Docker</p>
+        <ul>
+          <li>Разработка финансового сервиса с использованием Bitcoin.</li>
+          <li>Покрытие кода автотестами (Behat, Selenium).</li>
+          <li>Активное участие в код-ревью команды.</li>
+        </ul>
+      </article>
 
-    <h3>Laravel Developer — IMediaSolution</h3>
-    <p class="dates">03.2019 — 07.2021</p>
-    <p class="stack">Stack: Laravel, Drupal 8, Yii 1/2, PHP 5.4–7.4, PostgreSQL, MySQL</p>
-    <ul>
-      <li>Supported and developed legacy projects on PHP 5.4–5.6.</li>
-      <li>Developed and maintained Laravel microservices.</li>
-      <li>Integrated third-party services and APIs.</li>
-      <li>Long-term support and modernization of existing systems.</li>
-    </ul>
+      <article class="job">
+        <header class="job-header">
+          <h2>Laravel Developer <span>— IMediaSolution</span></h2>
+          <p class="dates">03.2019 — 07.2021</p>
+        </header>
+        <p class="stack"><strong>Стек:</strong> Laravel, Drupal 8, Yii 1/2, PHP 5.4–7.4, PostgreSQL, MySQL</p>
+        <ul>
+          <li>Поддержка и развитие legacy-проектов на PHP 5.4–5.6.</li>
+          <li>Разработка и поддержка микросервисов на Laravel.</li>
+          <li>Интеграция сторонних сервисов и API.</li>
+          <li>Долгосрочная поддержка и модернизация старых систем.</li>
+        </ul>
+      </article>
 
-    <h3>Laravel Developer — MediaMart</h3>
-    <p class="dates">11.2018 — 03.2019</p>
-    <ul>
-      <li>Built websites on Laravel/OctoberCMS.</li>
-      <li>Supported and improved frontend functionality.</li>
-    </ul>
+      <article class="job">
+        <header class="job-header">
+          <h2>Laravel Developer <span>— MediaMart</span></h2>
+          <p class="dates">11.2018 — 03.2019</p>
+        </header>
+        <ul>
+          <li>Разработка сайтов на Laravel/OctoberCMS.</li>
+          <li>Поддержка и доработка фронтенда.</li>
+        </ul>
+      </article>
 
-    <h3>PHP/Drupal Developer — Trisoft</h3>
-    <p class="dates">05.2018 — 07.2018</p>
-    <ul>
-      <li>Supported CMS platforms and developed new functionality: Drupal, Joomla.</li>
-    </ul>
+      <article class="job">
+        <header class="job-header">
+          <h2>PHP/Drupal Developer <span>— Trisoft</span></h2>
+          <p class="dates">05.2018 — 07.2018</p>
+        </header>
+        <ul>
+          <li>Поддержка и разработка нового функционала в CMS: Drupal, Joomla.</li>
+        </ul>
+      </article>
+    </section>
 
-    <h2>Languages</h2>
-    <ul>
-      <li>English — Intermediate (B1).</li>
-      <li>Russian — native.</li>
-    </ul>
-
+    <section class="resume-section languages" aria-labelledby="languages-heading">
+      <h2 id="languages-heading">Языки</h2>
+      <ul>
+        <li>Английский — Intermediate (B1)</li>
+        <li>Русский — родной</li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>
